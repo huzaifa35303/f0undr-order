@@ -48,6 +48,37 @@ export default function App() {
     EUR: { symbol: '€', rate: 0.95 }
   }
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const view = params.get('view') || params.get('service')
+    if (view) {
+      const targetMap = {
+        'websites': 'services',
+        'mobile-apps': 'services',
+        'apps': 'services',
+        'ai-swarms': 'services',
+        'ai': 'services',
+        '3d-games': 'services',
+        'games': 'services',
+        'scrapers-tools': 'services',
+        'tools': 'services',
+        'pricing-tiers': 'tiers',
+        'tiers': 'tiers',
+        'direct-order': 'contact',
+        'faq-rights': 'faq',
+        'services': 'services',
+        'faq': 'faq'
+      }
+      const targetId = targetMap[view]
+      if (targetId) {
+        const el = document.getElementById(targetId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' })
+        }
+      }
+    }
+  }, [])
+
   const formatPrice = (baseUsd) => {
     const cur = rates[currency] || rates.USD
     const converted = Math.round(baseUsd * cur.rate)
@@ -256,6 +287,7 @@ export default function App() {
             <a href="#technologies" className="hover:text-orange-400 transition-colors">Tech Foundations</a>
             <a href="#process" className="hover:text-orange-400 transition-colors">Process</a>
             <a href="#faq" className="hover:text-orange-400 transition-colors">FAQ & Rights</a>
+            <a href="#contact" className="hover:text-orange-400 transition-colors">Contact</a>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -307,7 +339,7 @@ export default function App() {
             Engineered personally by M.Huzaifa. No robotic forms or ticketing queues. Connect directly on WhatsApp, Discord, or Phone to inspect deliverables, set milestones, and launch.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div id="contact" className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => openWhatsApp('Hi Huzaifa, I am ready to commission a project. Let’s discuss requirements.')}

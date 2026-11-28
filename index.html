@@ -21,7 +21,9 @@
     <meta name="color-scheme" content="dark" />
     <meta name="author" content="M.Huzaifa, f0undr Atelier" />
     <meta name="publisher" content="f0undr" />
+    <meta name="application-name" content="f0undr Order" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://order.f0undrteam.site/" />
 
     <meta name="description" content="Commission custom Websites, Mobile Apps, 2D/3D Games, Cinematic Videos, 3D Models, High-ROI Ads, Custom Scrapers & Autonomous AI Systems by f0undr. Directed by M.Huzaifa. Contact directly via WhatsApp, Discord, or Phone." />
@@ -32,7 +34,9 @@
     <meta property="og:title" content="f0undr Order — Bespoke Engineering & Creative Production Studio" />
     <meta property="og:description" content="Commission custom Websites, Mobile Apps, 2D/3D Games, Cinematic Videos, 3D Models, High-ROI Ads, Custom Scrapers & Autonomous AI Systems. Directed by M.Huzaifa. Contact directly via WhatsApp, Discord, or Phone." />
     <meta property="og:image" content="https://order.f0undrteam.site/favicon-512x512.png" />
-    <meta property="og:site_name" content="f0undr Order Atelier" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:site_name" content="f0undr" />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -50,46 +54,37 @@
           "@id": "https://order.f0undrteam.site/#website",
           "url": "https://order.f0undrteam.site/",
           "name": "f0undr Order Atelier",
+          "alternateName": [
+            "f0undr",
+            "f0undr Order",
+            "founder orders",
+            "founder orders website builder",
+            "f0undr Atelier"
+          ],
           "description": "Bespoke Engineering and Creative Production Studio directed by M.Huzaifa",
           "publisher": {
             "@id": "https://order.f0undrteam.site/#organization"
           },
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://order.f0undrteam.site/?q={search_term_string}",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://order.f0undrteam.site/?q={search_term_string}"
+            },
             "query-input": "required name=search_term_string"
           }
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "@id": "https://order.f0undrteam.site/#sitelinks",
-          "name": [
-            "Web Platforms & SaaS",
-            "Mobile Applications",
-            "Autonomous AI & Swarms",
-            "3D Games & WebGL",
-            "Reverse Engineering & Tools",
-            "Studio Pricing & Tiers",
-            "WhatsApp Commission Channel",
-            "Discord Channel (king_huzaifa001)"
-          ],
-          "url": [
-            "https://order.f0undrteam.site/#services",
-            "https://order.f0undrteam.site/#services",
-            "https://order.f0undrteam.site/#services",
-            "https://order.f0undrteam.site/#services",
-            "https://order.f0undrteam.site/#services",
-            "https://order.f0undrteam.site/#tiers",
-            "https://wa.me/923446789261",
-            "https://order.f0undrteam.site/#contact"
-          ]
         },
         {
           "@type": "Organization",
           "@id": "https://order.f0undrteam.site/#organization",
           "name": "f0undr Atelier",
           "url": "https://order.f0undrteam.site/",
-          "logo": "https://order.f0undrteam.site/favicon-512x512.png",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://order.f0undrteam.site/favicon-512x512.png",
+            "width": 512,
+            "height": 512
+          },
           "founder": {
             "@type": "Person",
             "name": "M.Huzaifa",
@@ -102,6 +97,98 @@
               "contactType": "sales",
               "contactOption": "HearingImpairedSupported",
               "availableLanguage": ["English", "Urdu"]
+            }
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://order.f0undrteam.site/#sitelinks-list",
+          "itemListElement": [
+            {
+              "@type": "SiteNavigationElement",
+              "position": 1,
+              "name": "Web Platforms & SaaS",
+              "description": "Next.js, React, Supabase PostgreSQL, and enterprise SaaS systems engineered for high performance.",
+              "url": "https://order.f0undrteam.site/?view=websites"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 2,
+              "name": "Mobile Applications",
+              "description": "Native cross-platform iOS and Android mobile apps crafted with Flutter and React Native.",
+              "url": "https://order.f0undrteam.site/?view=mobile-apps"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 3,
+              "name": "Autonomous AI Swarms",
+              "description": "Enterprise multi-agent autonomous reasoning, private RAG pipelines, and fine-tuned LLM agents.",
+              "url": "https://order.f0undrteam.site/?view=ai-swarms"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 4,
+              "name": "3D Games & WebGL",
+              "description": "Interactive Three.js WebGL browser experiences, Godot 4 titles, and real-time multiplayer servers.",
+              "url": "https://order.f0undrteam.site/?view=3d-games"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 5,
+              "name": "Tools, Scrapers & REA",
+              "description": "Anti-bot web scrapers, private API reverse engineering, custom Discord bots, and automation.",
+              "url": "https://order.f0undrteam.site/?view=scrapers-tools"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 6,
+              "name": "Studio Pricing & Tiers",
+              "description": "Transparent commission tiers: Starter Sprint, Studio Pro, and Bespoke Swarm with 100% IP ownership.",
+              "url": "https://order.f0undrteam.site/?view=pricing-tiers"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 7,
+              "name": "Direct WhatsApp Order",
+              "description": "Commission your project directly via WhatsApp (+92 344 6789261) with zero automated form friction.",
+              "url": "https://order.f0undrteam.site/?view=direct-order"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 8,
+              "name": "FAQ, Rights & Policies",
+              "description": "Review full IP source code transfer, milestone escrow policies, GDPR privacy, and refund terms.",
+              "url": "https://order.f0undrteam.site/?view=faq-rights"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://order.f0undrteam.site/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://order.f0undrteam.site/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services",
+              "item": "https://order.f0undrteam.site/?view=websites"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Tiers",
+              "item": "https://order.f0undrteam.site/?view=pricing-tiers"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Commission",
+              "item": "https://order.f0undrteam.site/?view=direct-order"
             }
           ]
         },

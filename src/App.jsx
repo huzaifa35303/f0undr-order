@@ -311,17 +311,6 @@ Preferred Currency: ${currency}`
     }
   ]
 
-  const techStackBadges = [
-    { name: 'agency-agents', desc: 'Autonomous Swarms' },
-    { name: 'appflowy', desc: 'Desktop/Mobile Systems' },
-    { name: 'codebase-memory-mcp', desc: 'Semantic Graph' },
-    { name: 'graphify', desc: 'Knowledge Clustered Graphs' },
-    { name: 'hallmark', desc: 'Crafted Design Contract' },
-    { name: 'open-seo', desc: 'Search Sitelinks & Schema' },
-    { name: 'public-apis', desc: 'Enterprise Integrations' },
-    { name: 'rea', desc: 'Reverse Engineer Anything' },
-    { name: 'voicestudio', desc: 'Conversational Voice AI' }
-  ]
 
   return (
     <div className="min-h-screen bg-[#090807] text-stone-200 font-sans selection:bg-orange-600 selection:text-white pb-24">
@@ -353,7 +342,6 @@ Preferred Currency: ${currency}`
             <a href="#pricing-explanation" className="hover:text-orange-400 transition-colors">Pricing Guide</a>
             <a href="#tiers" className="hover:text-orange-400 transition-colors">Tiers</a>
             <a href="#portfolio" className="hover:text-orange-400 transition-colors">Proof of Work</a>
-            <a href="#technologies" className="hover:text-orange-400 transition-colors">Tech Foundations</a>
             <a href="#faq" className="hover:text-orange-400 transition-colors">FAQ & Rights</a>
             <a href="#contact" className="hover:text-orange-400 transition-colors">Contact</a>
           </nav>
@@ -732,30 +720,6 @@ Preferred Currency: ${currency}`
                   </span>
                 ))}
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="technologies" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-stone-800/80">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="text-xs font-mono text-orange-400 tracking-wider uppercase">Engineering Foundations</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 tracking-tight mt-1">
-            Production Toolkits & Architectures
-          </h2>
-          <p className="text-xs sm:text-sm text-stone-400 mt-2">
-            Leveraging battle-tested open engineering suites for zero-compromise execution.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {techStackBadges.map((item) => (
-            <div key={item.name} className="p-4 rounded-xl bg-stone-950 border border-stone-800 flex items-center justify-between">
-              <div>
-                <div className="font-mono text-xs font-bold text-amber-300">{item.name}</div>
-                <div className="text-[11px] text-stone-400 mt-0.5">{item.desc}</div>
-              </div>
-              <span className="w-2 h-2 rounded-full bg-orange-500" />
             </div>
           ))}
         </div>

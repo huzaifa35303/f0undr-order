@@ -34,7 +34,7 @@ export default function App() {
   const [copiedDiscord, setCopiedDiscord] = useState(false)
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [activeModal, setActiveModal] = useState(null)
-  const [showFloatingDock, setShowFloatingDock] = useState(true)
+  const [showFloatingDock, setShowFloatingDock] = useState(false)
   const [cookieConsent, setCookieConsent] = useState(() => {
     return localStorage.getItem('f0undr_cookie_consent') || null
   })
@@ -47,12 +47,30 @@ export default function App() {
   const [inquiryDetails, setInquiryDetails] = useState('')
   const [inquiryCopied, setInquiryCopied] = useState(false)
 
-  const rates = {
+  const [rates, setRates] = useState({
     USD: { symbol: '$', rate: 1 },
     GBP: { symbol: '£', rate: 0.79 },
     PKR: { symbol: '₨', rate: 278 },
     EUR: { symbol: '€', rate: 0.95 }
-  }
+  })
+  const [isLiveRate, setIsLiveRate] = useState(false)
+
+  useEffect(() => {
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.rates) {
+          setRates({
+            USD: { symbol: '$', rate: 1 },
+            GBP: { symbol: '£', rate: data.rates.GBP || 0.79 },
+            PKR: { symbol: '₨', rate: data.rates.PKR || 278 },
+            EUR: { symbol: '€', rate: data.rates.EUR || 0.95 }
+          })
+          setIsLiveRate(true)
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -609,7 +627,7 @@ Preferred Currency: ${currency}`
                 Example: If you need an entire multi-tenant SaaS platform built from scratch, select <span className="text-orange-400 font-bold">Studio Pro ($950)</span>. If you only need a custom Python scraper, order <span className="text-orange-400 font-bold">Custom Tools ($420)</span> directly.
               </div>
               <div className="mt-2 text-[10px] font-mono text-stone-500">
-                * Indicative exchange rates (Nov 2026: 1 USD = 278 PKR | 0.79 GBP | 0.95 EUR). Final invoices are settled at live market rate in your preferred currency.
+                * {isLiveRate ? 'Live market exchange rates' : 'Indicative exchange rates'} (1 USD = {Math.round(rates.PKR.rate)} PKR | {rates.GBP.rate.toFixed(2)} GBP | {rates.EUR.rate.toFixed(2)} EUR). Final invoices can be settled directly in your preferred currency.
               </div>
             </div>
           </div>

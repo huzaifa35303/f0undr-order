@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import {
   MessageSquare,
   Phone,
+  Mail,
   Shield,
   Layers,
   Sparkles,
@@ -11,35 +12,40 @@ import {
   Gamepad2,
   Video,
   Palette,
-  Megaphone,
   Binary,
   Bot,
   ExternalLink,
   Copy,
   Check,
   Globe2,
-  Lock,
-  FileText,
-  HelpCircle,
   Clock,
   ArrowRight,
   X,
   Cookie,
-  UserCheck,
   Zap,
   Terminal,
-  Database
+  HelpCircle,
+  ChevronRight,
+  Info
 } from 'lucide-react'
 
 export default function App() {
   const [currency, setCurrency] = useState('USD')
   const [copiedDiscord, setCopiedDiscord] = useState(false)
+  const [copiedEmail, setCopiedEmail] = useState(false)
   const [activeModal, setActiveModal] = useState(null)
+  const [showFloatingDock, setShowFloatingDock] = useState(true)
   const [cookieConsent, setCookieConsent] = useState(() => {
     return localStorage.getItem('f0undr_cookie_consent') || null
   })
   const [showCookieSettings, setShowCookieSettings] = useState(false)
   const [analyticsCookies, setAnalyticsCookies] = useState(false)
+
+  const [inquiryName, setInquiryName] = useState('')
+  const [inquiryContact, setInquiryContact] = useState('')
+  const [inquiryService, setInquiryService] = useState('Websites & Web Platforms')
+  const [inquiryDetails, setInquiryDetails] = useState('')
+  const [inquiryCopied, setInquiryCopied] = useState(false)
 
   const rates = {
     USD: { symbol: '$', rate: 1 },
@@ -66,6 +72,7 @@ export default function App() {
         'tiers': 'tiers',
         'direct-order': 'contact',
         'faq-rights': 'faq',
+        'portfolio': 'portfolio',
         'services': 'services',
         'faq': 'faq'
       }
@@ -91,6 +98,12 @@ export default function App() {
     setTimeout(() => setCopiedDiscord(false), 2200)
   }
 
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('huzaifa.f0undr@gmail.com')
+    setCopiedEmail(true)
+    setTimeout(() => setCopiedEmail(false), 2200)
+  }
+
   const handleCookieAccept = (all = true) => {
     const choice = all ? 'all' : 'essential'
     localStorage.setItem('f0undr_cookie_consent', choice)
@@ -101,6 +114,23 @@ export default function App() {
   const openWhatsApp = (msg) => {
     const encoded = encodeURIComponent(msg)
     window.open(`https://wa.me/923446789261?text=${encoded}`, '_blank')
+  }
+
+  const handleSendEmail = (subject, body) => {
+    const mailto = `mailto:huzaifa.f0undr@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    window.location.href = mailto
+  }
+
+  const handleCopyInquiryBrief = () => {
+    const text = `f0undr Atelier Project Inquiry
+Name: ${inquiryName || 'Not specified'}
+Contact: ${inquiryContact || 'Not specified'}
+Service: ${inquiryService}
+Details: ${inquiryDetails || 'No details provided'}
+Preferred Currency: ${currency}`
+    navigator.clipboard.writeText(text)
+    setInquiryCopied(true)
+    setTimeout(() => setInquiryCopied(false), 2500)
   }
 
   const services = [
@@ -114,7 +144,7 @@ export default function App() {
       desc: 'Next.js 15, React, multi-tenant SaaS architecture, Supabase PostgreSQL, and headless commerce engineered for ultra-fast load times.',
       deliverables: ['Production Next.js Source Code', 'Full Responsive Design', 'Authentication & DB Schema', '100% SEO & Performance Pass'],
       tech: ['Next.js', 'React', 'Tailwind', 'Supabase', 'PostgreSQL'],
-      waMessage: 'Hi Huzaifa, I would like to commission a custom Website / Web Platform.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a custom Website / Web Platform.'
     },
     {
       id: 'mobile',
@@ -126,7 +156,7 @@ export default function App() {
       desc: 'Cross-platform native mobile applications crafted with Flutter or React Native, biometrics, offline-first sync, and push notifications.',
       deliverables: ['Cross-Platform Mobile App', 'iOS & Android Production Builds', 'Native Device API Integrations', 'App Store / Play Store Prep'],
       tech: ['Flutter', 'React Native', 'Dart', 'Fastlane', 'SQLite'],
-      waMessage: 'Hi Huzaifa, I would like to commission a Mobile Application (iOS/Android).'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a Mobile Application (iOS/Android).'
     },
     {
       id: 'ai',
@@ -138,7 +168,7 @@ export default function App() {
       desc: 'Autonomous agent swarms, private RAG pipelines, fine-tuned reasoning models, and real-time voice and vision agent integrations.',
       deliverables: ['Autonomous Swarm Architecture', 'Vector Search & Embeddings', 'Model Fine-tuning / Guardrails', 'Zero Hallucination Protocol'],
       tech: ['agency-agents', 'LangChain', 'pgvector', 'Gemini', 'Claude'],
-      waMessage: 'Hi Huzaifa, I would like to commission an Autonomous AI System / RAG Pipeline.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission an Autonomous AI System / RAG Pipeline.'
     },
     {
       id: 'games',
@@ -150,7 +180,7 @@ export default function App() {
       desc: 'Interactive 3D web experiences, Three.js WebGL browser titles, Godot Engine games, and multiplayer WebSocket game servers.',
       deliverables: ['WebGL / Godot Game Build', 'Custom 3D Low-Poly Assets', 'Multiplayer WebSocket Server', 'Virtual Controls & Shaders'],
       tech: ['Three.js', 'Godot 4', 'GLSL', 'WebSockets', 'Blender'],
-      waMessage: 'Hi Huzaifa, I would like to commission a Game / 3D Interactive Web Experience.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a Game / 3D Interactive Web Experience.'
     },
     {
       id: 'scrapers',
@@ -162,7 +192,7 @@ export default function App() {
       desc: 'Anti-bot bypass web scrapers, private API reverse engineering, custom Discord/Telegram bots, Chrome extensions, and cloud cron jobs.',
       deliverables: ['Playwright/Python Scraper Script', 'Private API Wrapper', 'Discord/Telegram Bot Package', 'Cloud Deployment Workflow'],
       tech: ['Playwright', 'Python', 'rea', 'Docker', 'FastAPI'],
-      waMessage: 'Hi Huzaifa, I would like to commission a Custom Scraper / Bot / Reverse Engineering tool.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a Custom Scraper / Bot / Reverse Engineering tool.'
     },
     {
       id: 'videos',
@@ -174,7 +204,7 @@ export default function App() {
       desc: 'Blender 3D photorealistic product commercials, 4K SaaS explainer trailers, motion graphics, and sound design.',
       deliverables: ['4K UHD Master Render', 'Blender 3D Project Files', 'Short-Form Reels/Shorts Cuts', 'Commercial Audio & SFX License'],
       tech: ['Blender 3D', 'After Effects', 'Cycles/Eevee', 'DaVinci'],
-      waMessage: 'Hi Huzaifa, I would like to commission a 3D CGI Video / Product Trailer.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a 3D CGI Video / Product Trailer.'
     },
     {
       id: 'branding',
@@ -186,7 +216,7 @@ export default function App() {
       desc: 'Figma component systems, dark luxury UI design, bespoke vector logos, and photorealistic 3D hardware and packaging mockups.',
       deliverables: ['Complete Figma Design System', 'Photorealistic 3D Packaging', 'Bespoke SVG Vector Assets', 'Commercial Rights Transfer'],
       tech: ['Figma', 'Blender', 'hallmark', 'Vector Art'],
-      waMessage: 'Hi Huzaifa, I would like to commission Design Systems & 3D Mockups.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission Design Systems & 3D Mockups.'
     },
     {
       id: 'voice',
@@ -198,24 +228,24 @@ export default function App() {
       desc: 'Sub-500ms real-time conversational voice agents, custom voice synthesis, telephony dispatch bots, and speech intelligence.',
       deliverables: ['Real-Time Voice Bot Pipeline', 'SIP / WebRTC Telephony Flow', 'Custom Voice Profile Setup', 'Live Audio Transcription Engine'],
       tech: ['voicestudio', 'WebRTC', 'Whisper', 'TTS', 'Node.js'],
-      waMessage: 'Hi Huzaifa, I would like to commission a Conversational Voice AI Bot.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a Conversational Voice AI Bot.'
     }
   ]
 
   const tiers = [
     {
       name: 'Starter Sprint',
-      desc: 'Ideal for targeted tools, landing pages, scrapers, or focused prototypes.',
+      desc: 'Ideal for targeted standalone tools, landing pages, scrapers, or focused prototypes.',
       basePrice: 450,
       timeline: '3 - 7 Days',
       features: [
         'Dedicated Architecture by M. Huzaifa',
-        'Direct WhatsApp & Discord Coordination',
+        'Direct WhatsApp, Discord & Email Coordination',
         'Production Deployment on Vercel / Cloud',
         'Full Source Code & 100% IP Transfer',
         '14 Days Post-Delivery Support'
       ],
-      waMessage: 'Hi Huzaifa, I want to commission the Starter Sprint tier.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I want to commission the Starter Sprint tier.'
     },
     {
       name: 'Studio Pro',
@@ -228,10 +258,10 @@ export default function App() {
         'Custom Database, Auth & Backend API',
         'Hallmark Bespoke UI & Open-SEO Suite',
         'Direct Voice Calls & Weekly Milestone Demos',
-        'Stripe & PayPal Escrow Support',
+        'Stripe & PayPal Milestone Protected',
         '30 Days Post-Delivery Priority Support'
       ],
-      waMessage: 'Hi Huzaifa, I want to commission the Studio Pro tier.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I want to commission the Studio Pro tier.'
     },
     {
       name: 'Bespoke Swarm',
@@ -246,7 +276,38 @@ export default function App() {
         'Comprehensive Security & Anti-Bot Hardening',
         '60 Days Dedicated Maintenance'
       ],
-      waMessage: 'Hi Huzaifa, I want to commission the Bespoke Swarm tier.'
+      waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I want to commission the Bespoke Swarm tier.'
+    }
+  ]
+
+  const portfolioItems = [
+    {
+      title: 'f0undr AI Platform',
+      category: 'Autonomous Multi-Agent System',
+      description: 'Distributed AI intelligence platform with custom tool calling, knowledge graph orchestration, and low-latency voice responses.',
+      stats: 'Sub-600ms Response • Zero Hallucination Guardrails',
+      tags: ['agency-agents', 'Gemini API', 'Node.js', 'Vector DB']
+    },
+    {
+      title: 'AppFlowy Ecosystem Architecture',
+      category: 'Cross-Platform Native Desktop & Mobile',
+      description: 'Privacy-first, local-first workspace application featuring offline-ready state machines, custom Rust FFI plugins, and Flutter canvas.',
+      stats: '60 FPS Native Performance • Offline-First Sync',
+      tags: ['Flutter', 'Rust', 'SQLite', 'appflowy']
+    },
+    {
+      title: 'PeakHawks Web Platform',
+      category: 'Modern Web Engineering',
+      description: 'High-conversion bespoke corporate web portal with dark luxury design system, dynamic animations, and sub-1s Core Web Vitals.',
+      stats: '100% Performance Score • Next.js 15 SSR',
+      tags: ['Next.js', 'React', 'Tailwind', 'hallmark']
+    },
+    {
+      title: 'REA Anti-Bot Automation Suite',
+      category: 'Reverse Engineering & Scrapers',
+      description: 'Industrial-grade data extraction pipeline bypassing Cloudflare Turnstile and fingerprinting protections with distributed rotating proxies.',
+      stats: '99.8% Extraction Rate • Automated Cron Dispatch',
+      tags: ['rea', 'Playwright', 'Python', 'FastAPI']
     }
   ]
 
@@ -266,7 +327,13 @@ export default function App() {
     <div className="min-h-screen bg-[#090807] text-stone-200 font-sans selection:bg-orange-600 selection:text-white pb-24">
       <header className="sticky top-0 z-40 backdrop-blur-md bg-[#090807]/90 border-b border-stone-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <a
+            href="https://f0undrteam.site"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-3 group transition-transform hover:scale-[1.02]"
+            aria-label="f0undr Home Platform"
+          >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-orange-700 p-0.5 shadow-lg shadow-orange-600/20">
               <div className="w-full h-full bg-[#0c0a09] rounded-[10px] flex items-center justify-center">
                 <span className="font-mono font-bold text-base text-amber-300">f0</span>
@@ -274,30 +341,55 @@ export default function App() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-lg text-stone-100 tracking-tight">f0undr</span>
+                <span className="font-bold text-lg text-stone-100 tracking-tight group-hover:text-orange-400 transition-colors">f0undr</span>
                 <span className="text-[10px] uppercase font-mono tracking-widest px-2 py-0.5 rounded-full bg-orange-950/80 border border-orange-500/30 text-orange-400">Atelier</span>
               </div>
-              <p className="text-[11px] text-stone-400 font-mono">Directed by M.Huzaifa</p>
+              <p className="text-[11px] text-stone-400 font-mono">Directed by M. Huzaifa</p>
             </div>
-          </div>
+          </a>
 
-          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-stone-300">
+          <nav className="hidden lg:flex items-center gap-6 text-xs font-medium text-stone-300">
             <a href="#services" className="hover:text-orange-400 transition-colors">Services</a>
-            <a href="#tiers" className="hover:text-orange-400 transition-colors">Pricing Tiers</a>
+            <a href="#pricing-explanation" className="hover:text-orange-400 transition-colors">Pricing Guide</a>
+            <a href="#tiers" className="hover:text-orange-400 transition-colors">Tiers</a>
+            <a href="#portfolio" className="hover:text-orange-400 transition-colors">Proof of Work</a>
             <a href="#technologies" className="hover:text-orange-400 transition-colors">Tech Foundations</a>
-            <a href="#process" className="hover:text-orange-400 transition-colors">Process</a>
             <a href="#faq" className="hover:text-orange-400 transition-colors">FAQ & Rights</a>
             <a href="#contact" className="hover:text-orange-400 transition-colors">Contact</a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-stone-400 border-r border-stone-800 pr-3">
+              <a
+                href="https://f0undrteam.site"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-orange-400 flex items-center gap-1 transition-colors"
+                title="Main Studio Website"
+              >
+                <span>Main</span>
+                <ExternalLink className="w-3 h-3 text-stone-500" />
+              </a>
+              <span className="text-stone-700">|</span>
+              <a
+                href="https://ai.f0undrteam.site"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-orange-400 flex items-center gap-1 transition-colors"
+                title="f0undr AI Portal"
+              >
+                <span>AI</span>
+                <ExternalLink className="w-3 h-3 text-stone-500" />
+              </a>
+            </div>
+
             <div className="flex items-center bg-stone-900 border border-stone-800 rounded-lg p-0.5 text-xs font-mono">
               {Object.keys(rates).map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setCurrency(c)}
-                  className={`px-2 py-1 rounded-md transition-all ${
+                  className={`px-1.5 sm:px-2 py-1 rounded-md transition-all ${
                     currency === c
                       ? 'bg-orange-600 text-white font-semibold'
                       : 'text-stone-400 hover:text-stone-200'
@@ -311,11 +403,12 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => openWhatsApp('Hi Huzaifa, I would like to commission an engineering or creative project.')}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-semibold text-xs shadow-lg shadow-orange-600/20 transition-all transform hover:-translate-y-0.5"
+              onClick={() => openWhatsApp('Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a project.')}
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-semibold text-xs shadow-lg shadow-orange-600/20 transition-all transform hover:-translate-y-0.5"
             >
               <MessageSquare className="w-3.5 h-3.5" />
-              <span>WhatsApp Direct</span>
+              <span className="hidden sm:inline">WhatsApp Direct</span>
+              <span className="sm:hidden">Chat</span>
             </button>
           </div>
         </div>
@@ -328,7 +421,7 @@ export default function App() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="font-mono text-stone-300">Direct Commission Atelier</span>
             <span className="text-stone-600">•</span>
-            <span className="text-orange-400 font-mono">No Middlemen, Talk to the Lead</span>
+            <span className="text-orange-400 font-mono">Direct Communication with M. Huzaifa</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-100 tracking-tight leading-tight max-w-4xl mx-auto">
@@ -336,50 +429,68 @@ export default function App() {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-stone-400 max-w-2xl mx-auto leading-relaxed">
-            Engineered personally by M.Huzaifa. No robotic forms or ticketing queues. Connect directly on WhatsApp, Discord, or Phone to inspect deliverables, set milestones, and launch.
+            Engineered personally by M. Huzaifa. Communicate directly through WhatsApp, Discord, Phone, or Email to finalize deliverables, inspect live milestone builds, and launch.
           </p>
 
           <div id="contact" className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => openWhatsApp('Hi Huzaifa, I am ready to commission a project. Let’s discuss requirements.')}
+              onClick={() => openWhatsApp('Hello M. Huzaifa (f0undr Atelier Lead), I am ready to commission a project. Let’s discuss requirements.')}
               className="px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm shadow-xl shadow-orange-600/30 flex items-center gap-2.5 transition-all transform hover:-translate-y-0.5"
             >
               <MessageSquare className="w-4 h-4 text-amber-200" />
-              <span>Commission via WhatsApp</span>
+              <span>WhatsApp (Direct to M. Huzaifa)</span>
             </button>
 
             <button
               type="button"
               onClick={handleCopyDiscord}
-              className="px-6 py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 font-semibold text-sm flex items-center gap-2.5 transition-all"
+              className="px-5 py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 font-semibold text-sm flex items-center gap-2.5 transition-all"
             >
               <Terminal className="w-4 h-4 text-indigo-400" />
-              <span>{copiedDiscord ? 'Username Copied!' : 'Discord: king_huzaifa001'}</span>
+              <span>{copiedDiscord ? 'Discord Copied!' : 'Discord: king_huzaifa001'}</span>
               {copiedDiscord ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-stone-400" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSendEmail('f0undr Atelier Commission Inquiry', 'Hello M. Huzaifa,\n\nI would like to inquire about commissioning the following project:\n\n- Project Description:\n- Target Deadline:\n- Desired Tech Stack:\n\nLooking forward to your reply.')}
+              className="px-5 py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 font-semibold text-sm flex items-center gap-2.5 transition-all"
+            >
+              <Mail className="w-4 h-4 text-sky-400" />
+              <span>Email: huzaifa.f0undr@gmail.com</span>
             </button>
 
             <a
               href="tel:+923446789261"
-              className="px-6 py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 font-semibold text-sm flex items-center gap-2.5 transition-all"
+              className="px-5 py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 font-semibold text-sm flex items-center gap-2.5 transition-all"
             >
               <Phone className="w-4 h-4 text-emerald-400" />
-              <span>Direct Call: 0344 6789261</span>
+              <span>Call: 0344 6789261</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => setActiveModal('inquiry')}
+              className="px-5 py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-orange-500/40 text-orange-300 font-semibold text-sm flex items-center gap-2 transition-all"
+            >
+              <span>Quick Inquiry Form</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
               <div className="text-orange-400 font-mono font-bold text-xl">100% IP</div>
-              <p className="text-xs text-stone-400 mt-1">Full code & design ownership handed to you on delivery.</p>
+              <p className="text-xs text-stone-400 mt-1">Full code, repos & design ownership handed to you on delivery.</p>
             </div>
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
               <div className="text-amber-400 font-mono font-bold text-xl">50 / 50</div>
               <p className="text-xs text-stone-400 mt-1">Commencement deposit with balance upon final approval.</p>
             </div>
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
-              <div className="text-emerald-400 font-mono font-bold text-xl">Escrow Safe</div>
-              <p className="text-xs text-stone-400 mt-1">Stripe, PayPal Buyer Protection, and Raast / Wire.</p>
+              <div className="text-emerald-400 font-mono font-bold text-xl">Milestone Safe</div>
+              <p className="text-xs text-stone-400 mt-1">Stripe & PayPal Buyer Protection, plus Raast / Bank Wire.</p>
             </div>
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
               <div className="text-sky-400 font-mono font-bold text-xl">Zero Dark</div>
@@ -451,7 +562,7 @@ export default function App() {
 
                 <div className="pt-4 border-t border-stone-800">
                   <div className="flex items-baseline justify-between mb-3">
-                    <span className="text-xs text-stone-500 font-mono">From</span>
+                    <span className="text-xs text-stone-500 font-mono">Standalone From</span>
                     <span className="text-base font-mono font-bold text-stone-100">
                       {formatPrice(svc.basePrice)}
                     </span>
@@ -481,27 +592,36 @@ export default function App() {
         </div>
       </section>
 
-      <section id="technologies" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-stone-800/80">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="text-xs font-mono text-orange-400 tracking-wider uppercase">Engineering Foundations</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 tracking-tight mt-1">
-            Production Toolkits & Architectures
-          </h2>
-          <p className="text-xs sm:text-sm text-stone-400 mt-2">
-            Leveraging battle-tested open engineering suites for zero-compromise execution.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {techStackBadges.map((item) => (
-            <div key={item.name} className="p-4 rounded-xl bg-stone-950 border border-stone-800 flex items-center justify-between">
-              <div>
-                <div className="font-mono text-xs font-bold text-amber-300">{item.name}</div>
-                <div className="text-[11px] text-stone-400 mt-0.5">{item.desc}</div>
-              </div>
-              <span className="w-2 h-2 rounded-full bg-orange-500" />
+      <section id="pricing-explanation" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="p-6 rounded-2xl bg-gradient-to-r from-stone-900 via-stone-950 to-stone-900 border border-stone-800">
+          <div className="flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl bg-orange-950/80 border border-orange-500/30 flex items-center justify-center flex-shrink-0 text-orange-400">
+              <Info className="w-5 h-5" />
             </div>
-          ))}
+            <div>
+              <h3 className="text-base font-bold text-stone-100">Understanding Our Pricing: Standalone Services vs. Studio Tiers</h3>
+              <p className="text-xs text-stone-400 mt-1 leading-relaxed">
+                To keep our studio accessible for projects of every scale, we offer two transparent engagement paths:
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div className="p-3.5 rounded-xl bg-stone-950/80 border border-stone-800">
+                  <div className="text-xs font-bold text-orange-300 font-mono">1. Standalone Service Deliverables (from $380 - $890)</div>
+                  <p className="text-[11px] text-stone-400 mt-1 leading-normal">
+                    Choose this when you need a single focused asset or isolated tool — e.g. a Figma UI system ($380), an anti-bot scraper ($420), or a 3D product CGI commercial ($480).
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-stone-950/80 border border-stone-800">
+                  <div className="text-xs font-bold text-amber-300 font-mono">2. Full Turnkey Tiers ($450 - $1,850)</div>
+                  <p className="text-[11px] text-stone-400 mt-1 leading-normal">
+                    Choose a Tier when you need complete end-to-end engineering — including backend database, frontend architecture, authentication, CI/CD pipeline, and multi-week warranty.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 pt-3 border-t border-stone-800 text-[11px] font-mono text-stone-400">
+                Example: If you need an entire multi-tenant SaaS platform built from scratch, select <span className="text-orange-400 font-bold">Studio Pro ($950)</span>. If you only need a custom Python scraper, order <span className="text-orange-400 font-bold">Custom Tools ($420)</span> directly.
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -578,57 +698,66 @@ export default function App() {
         </div>
       </section>
 
-      <section id="process" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-stone-800/80">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-mono text-orange-400 tracking-wider uppercase">Direct Workflow</span>
-          <h2 className="text-3xl font-extrabold text-stone-100 tracking-tight mt-1">
-            How An Order Works
-          </h2>
-          <p className="text-sm text-stone-400 mt-2">
-            No endless tickets. You deal directly with M.Huzaifa from first message to deployment.
+      <section id="portfolio" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-stone-800/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <span className="text-xs font-mono text-orange-400 tracking-wider uppercase">Verified Proof of Work</span>
+            <h2 className="text-3xl font-extrabold text-stone-100 tracking-tight mt-1">
+              Production Case Studies & Systems
+            </h2>
+          </div>
+          <p className="text-xs text-stone-400 font-mono mt-2 md:mt-0">
+            Real engineering deliverables designed, built, and shipped by M. Huzaifa
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-stone-950 border border-stone-800">
-            <div className="w-10 h-10 rounded-xl bg-orange-950 border border-orange-500/30 text-orange-400 font-mono font-bold flex items-center justify-center mb-4">
-              01
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {portfolioItems.map((item, idx) => (
+            <div key={idx} className="p-6 rounded-2xl bg-stone-950 border border-stone-800 hover:border-orange-500/50 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-mono text-orange-400 uppercase tracking-wider">{item.category}</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-400">Shipped</span>
+                </div>
+                <h3 className="text-lg font-bold text-stone-100 mb-2">{item.title}</h3>
+                <p className="text-xs text-stone-400 leading-relaxed mb-4">{item.description}</p>
+                <div className="p-2.5 rounded-lg bg-stone-900/90 border border-stone-800 text-[11px] font-mono text-stone-300 mb-4">
+                  {item.stats}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-stone-800">
+                {item.tags.map((tag) => (
+                  <span key={tag} className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-900 text-stone-400 border border-stone-800">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
-            <h3 className="text-sm font-bold text-stone-100 mb-2">1. Direct Contact</h3>
-            <p className="text-xs text-stone-400 leading-relaxed">
-              Message via WhatsApp, Discord (king_huzaifa001), or call with your project goals, references, and deadline.
-            </p>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          <div className="p-6 rounded-2xl bg-stone-950 border border-stone-800">
-            <div className="w-10 h-10 rounded-xl bg-orange-950 border border-orange-500/30 text-orange-400 font-mono font-bold flex items-center justify-center mb-4">
-              02
-            </div>
-            <h3 className="text-sm font-bold text-stone-100 mb-2">2. Architecture & Quote</h3>
-            <p className="text-xs text-stone-400 leading-relaxed">
-              We define clear milestone deliverables, tech stack, fixed pricing, and timeline with zero hidden fees.
-            </p>
-          </div>
+      <section id="technologies" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-stone-800/80">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <span className="text-xs font-mono text-orange-400 tracking-wider uppercase">Engineering Foundations</span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 tracking-tight mt-1">
+            Production Toolkits & Architectures
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-400 mt-2">
+            Leveraging battle-tested open engineering suites for zero-compromise execution.
+          </p>
+        </div>
 
-          <div className="p-6 rounded-2xl bg-stone-950 border border-stone-800">
-            <div className="w-10 h-10 rounded-xl bg-orange-950 border border-orange-500/30 text-orange-400 font-mono font-bold flex items-center justify-center mb-4">
-              03
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {techStackBadges.map((item) => (
+            <div key={item.name} className="p-4 rounded-xl bg-stone-950 border border-stone-800 flex items-center justify-between">
+              <div>
+                <div className="font-mono text-xs font-bold text-amber-300">{item.name}</div>
+                <div className="text-[11px] text-stone-400 mt-0.5">{item.desc}</div>
+              </div>
+              <span className="w-2 h-2 rounded-full bg-orange-500" />
             </div>
-            <h3 className="text-sm font-bold text-stone-100 mb-2">3. 50% Escrow Deposit</h3>
-            <p className="text-xs text-stone-400 leading-relaxed">
-              Commence via secure Stripe invoice, PayPal Buyer Protection, or direct bank transfer (Raast / IBAN).
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-stone-950 border border-stone-800">
-            <div className="w-10 h-10 rounded-xl bg-orange-950 border border-orange-500/30 text-orange-400 font-mono font-bold flex items-center justify-center mb-4">
-              04
-            </div>
-            <h3 className="text-sm font-bold text-stone-100 mb-2">4. Review & Full IP Transfer</h3>
-            <p className="text-xs text-stone-400 leading-relaxed">
-              We demonstrate live milestone builds. Balance is settled upon your approval and 100% repository transfer.
-            </p>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -657,7 +786,7 @@ export default function App() {
               <span>Why place orders directly through WhatsApp, Discord, or Phone instead of a web form?</span>
             </h3>
             <p className="text-xs text-stone-400 leading-relaxed">
-              Automated forms add friction and miscommunication. Direct contact allows M.Huzaifa to immediately clarify edge cases, inspect reference repositories, provide accurate milestone quotes, and give you immediate direct engineering access.
+              Automated forms add friction and miscommunication. Direct contact allows M. Huzaifa to immediately clarify edge cases, inspect reference repositories, provide accurate milestone quotes, and give you immediate direct engineering access.
             </p>
           </div>
 
@@ -691,42 +820,49 @@ export default function App() {
                 <span className="font-bold text-base text-stone-100">f0undr Atelier</span>
               </div>
               <p className="text-xs text-stone-400 leading-relaxed">
-                Bespoke Engineering & Creative Production Studio. Directed personally by M.Huzaifa.
+                Bespoke Engineering & Creative Production Studio. Directed personally by M. Huzaifa.
               </p>
               <div className="mt-4 text-xs font-mono text-stone-500">
                 Location: Pakistan (Global Remote)
               </div>
+              <div className="mt-2 text-xs font-mono text-stone-400">
+                Email: <button type="button" onClick={handleCopyEmail} className="underline hover:text-orange-400">{copiedEmail ? 'Copied!' : 'huzaifa.f0undr@gmail.com'}</button>
+              </div>
             </div>
 
             <div>
-              <div className="text-xs font-bold text-stone-200 uppercase tracking-wider font-mono mb-3">Direct Channels</div>
+              <div className="text-xs font-bold text-stone-200 uppercase tracking-wider font-mono mb-3">Studio Ecosystem</div>
               <ul className="space-y-2 text-xs text-stone-400">
                 <li>
                   <a
-                    href="https://wa.me/923446789261"
+                    href="https://f0undrteam.site"
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-orange-400 flex items-center gap-1.5"
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>WhatsApp: +92 344 6789261</span>
+                    <span>Main Studio (f0undrteam.site)</span>
+                    <ExternalLink className="w-3 h-3 text-stone-500" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://ai.f0undrteam.site"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-orange-400 flex items-center gap-1.5"
+                  >
+                    <span>f0undr AI Portal</span>
+                    <ExternalLink className="w-3 h-3 text-stone-500" />
                   </a>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={handleCopyDiscord}
-                    className="hover:text-orange-400 flex items-center gap-1.5 text-left"
+                    onClick={() => setActiveModal('inquiry')}
+                    className="hover:text-orange-400 flex items-center gap-1.5 text-left text-orange-400"
                   >
-                    <Terminal className="w-3.5 h-3.5 text-indigo-400" />
-                    <span>Discord: king_huzaifa001</span>
+                    <span>Draft Project Inquiry Brief</span>
                   </button>
-                </li>
-                <li>
-                  <a href="tel:+923446789261" className="hover:text-orange-400 flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-sky-400" />
-                    <span>Phone: 0344 6789261</span>
-                  </a>
                 </li>
               </ul>
             </div>
@@ -746,7 +882,7 @@ export default function App() {
                 </li>
                 <li>
                   <button type="button" onClick={() => setActiveModal('refund')} className="hover:text-stone-200">
-                    Refund Policy
+                    Refund & Milestone Policy
                   </button>
                 </li>
                 <li>
@@ -786,42 +922,67 @@ export default function App() {
 
           <div className="pt-8 border-t border-stone-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 font-mono">
             <div>
-              © 2026 f0undr Atelier. Directed by M.Huzaifa. All rights reserved.
+              © 2026 f0undr Atelier. Directed by M. Huzaifa. All rights reserved.
             </div>
             <div className="mt-2 sm:mt-0">
-              Zero Hidden Fees • 100% Source Code Transfer • Escrow Protected
+              Zero Hidden Fees • 100% Source Code Transfer • Milestone Protected
             </div>
           </div>
         </div>
       </footer>
 
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-stone-900/95 backdrop-blur-md border border-stone-700/80 rounded-2xl shadow-2xl p-2 flex items-center gap-2">
+      {showFloatingDock ? (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-stone-900/95 backdrop-blur-md border border-stone-700/80 rounded-2xl shadow-2xl p-2 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => openWhatsApp('Hello M. Huzaifa (f0undr Atelier Lead), I am inquiring about commissioning an order.')}
+            className="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors shadow-md"
+            aria-label="Direct WhatsApp message to M. Huzaifa"
+          >
+            <MessageSquare className="w-3.5 h-3.5 text-amber-200" />
+            <span>WhatsApp</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopyDiscord}
+            className="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
+            aria-label="Copy Discord handle"
+          >
+            <Terminal className="w-3.5 h-3.5 text-indigo-400" />
+            <span>{copiedDiscord ? 'Copied!' : 'Discord'}</span>
+          </button>
+
+          <a
+            href="tel:+923446789261"
+            className="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
+            aria-label="Call M. Huzaifa"
+          >
+            <Phone className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Call</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setShowFloatingDock(false)}
+            className="p-1.5 rounded-lg text-stone-400 hover:text-stone-200 hover:bg-stone-800 transition-colors ml-1"
+            aria-label="Close floating contact dock"
+            title="Dismiss bar"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      ) : (
         <button
           type="button"
-          onClick={() => openWhatsApp('Hi Huzaifa, I am inquiring about commissioning an order.')}
-          className="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors shadow-md"
+          onClick={() => setShowFloatingDock(true)}
+          className="fixed bottom-4 right-4 z-40 p-3 rounded-full bg-orange-600 hover:bg-orange-500 text-white shadow-xl transition-all"
+          aria-label="Show quick contact dock"
+          title="Open quick channels"
         >
-          <MessageSquare className="w-3.5 h-3.5 text-amber-200" />
-          <span>WhatsApp</span>
+          <MessageSquare className="w-5 h-5" />
         </button>
-
-        <button
-          type="button"
-          onClick={handleCopyDiscord}
-          className="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
-        >
-          <Terminal className="w-3.5 h-3.5 text-indigo-400" />
-          <span>{copiedDiscord ? 'Copied!' : 'Discord'}</span>
-        </button>
-
-        <a
-          href="tel:+923446789261"
-          className="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
-        >
-          <Phone className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Call</span>
-        </a>
-      </div>
+      )}
 
       {!cookieConsent && (
         <div className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 p-5 rounded-2xl bg-stone-950 border border-stone-700 shadow-2xl text-stone-200 animate-fade-in">
@@ -914,7 +1075,113 @@ export default function App() {
         </div>
       )}
 
-      {activeModal && (
+      {activeModal === 'inquiry' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-stone-950 border border-stone-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <div className="flex items-center justify-between pb-4 border-b border-stone-800 mb-5">
+              <div>
+                <h2 className="text-lg font-bold text-stone-100 font-mono">Direct Project Inquiry</h2>
+                <p className="text-xs text-stone-400 mt-0.5">Direct line to M. Huzaifa with zero intermediary delays</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveModal(null)}
+                className="p-1 rounded-lg hover:bg-stone-800 text-stone-400 hover:text-stone-200"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-4 text-xs">
+              <div>
+                <label className="block text-stone-300 font-medium mb-1 font-mono">Your Name / Organization</label>
+                <input
+                  type="text"
+                  value={inquiryName}
+                  onChange={(e) => setInquiryName(e.target.value)}
+                  placeholder="e.g. Alex Morgan / Acme Corp"
+                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-orange-500 text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-stone-300 font-medium mb-1 font-mono">Your Contact (Email or WhatsApp/Discord)</label>
+                <input
+                  type="text"
+                  value={inquiryContact}
+                  onChange={(e) => setInquiryContact(e.target.value)}
+                  placeholder="e.g. alex@company.com or @handle"
+                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-orange-500 text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-stone-300 font-medium mb-1 font-mono">Target Service Domain</label>
+                <select
+                  value={inquiryService}
+                  onChange={(e) => setInquiryService(e.target.value)}
+                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-orange-500 text-xs"
+                >
+                  <option>Websites & Web Platforms</option>
+                  <option>Mobile Applications</option>
+                  <option>Autonomous AI Systems & LLMs</option>
+                  <option>Games & Interactive 3D</option>
+                  <option>Custom Tools, Scrapers & Reverse Eng</option>
+                  <option>Videos & 3D CGI Commercials</option>
+                  <option>Design Systems & 3D Mockups</option>
+                  <option>Conversational Voice AI</option>
+                  <option>Starter Sprint Tier ($450)</option>
+                  <option>Studio Pro Tier ($950)</option>
+                  <option>Bespoke Swarm Tier ($1,850)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-stone-300 font-medium mb-1 font-mono">Project Scope & Deliverables</label>
+                <textarea
+                  rows={4}
+                  value={inquiryDetails}
+                  onChange={(e) => setInquiryDetails(e.target.value)}
+                  placeholder="Briefly describe what you want built, your target deadline, and any reference links..."
+                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-orange-500 text-xs"
+                />
+              </div>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => openWhatsApp(`Hello M. Huzaifa (f0undr Atelier Lead),\n\nName: ${inquiryName || 'Not specified'}\nContact: ${inquiryContact || 'Not specified'}\nService: ${inquiryService}\n\nProject Brief:\n${inquiryDetails || 'I want to discuss project requirements.'}`)}
+                  className="w-full sm:w-1/2 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>Send via WhatsApp</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleSendEmail(`f0undr Commission: ${inquiryService} (${inquiryName || 'Client'})`, `Hello M. Huzaifa,\n\nName: ${inquiryName}\nContact: ${inquiryContact}\nService: ${inquiryService}\n\nProject Scope:\n${inquiryDetails}\n\nPreferred Currency: ${currency}`)}
+                  className="w-full sm:w-1/2 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-sky-400" />
+                  <span>Send via Email</span>
+                </button>
+              </div>
+
+              <div className="text-center pt-2">
+                <button
+                  type="button"
+                  onClick={handleCopyInquiryBrief}
+                  className="text-[11px] font-mono text-stone-400 hover:text-stone-200 underline"
+                >
+                  {inquiryCopied ? 'Copied formatted brief to clipboard!' : 'Or copy formatted brief to clipboard'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeModal && activeModal !== 'inquiry' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
           <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-stone-950 border border-stone-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-stone-800 mb-6">
@@ -939,7 +1206,7 @@ export default function App() {
             <div className="space-y-4 text-xs text-stone-300 leading-relaxed">
               {activeModal === 'privacy' && (
                 <>
-                  <p><strong>1. Data Controller:</strong> f0undr Atelier, directed by M.Huzaifa. Contact: WhatsApp +92 344 6789261 or Discord king_huzaifa001.</p>
+                  <p><strong>1. Data Controller:</strong> f0undr Atelier, directed by M. Huzaifa. Contact: WhatsApp +92 344 6789261 or Email huzaifa.f0undr@gmail.com.</p>
                   <p><strong>2. Information We Collect:</strong> Only project briefs, specifications, and contact handles shared voluntarily by you during project discussions.</p>
                   <p><strong>3. Zero Third-Party Sale:</strong> We never sell, rent, or trade your personal or business data to any third party.</p>
                   <p><strong>4. Data Retention:</strong> Communication logs are retained solely for the duration of the project sprint and warranty period.</p>
@@ -949,7 +1216,7 @@ export default function App() {
               {activeModal === 'terms' && (
                 <>
                   <p><strong>1. Commission Contract:</strong> Each project initiates upon agreement of the milestone brief, price, and timeline.</p>
-                  <p><strong>2. Milestone Structure:</strong> 50% deposit commences development; 50% balance is payable upon delivery inspection.</p>
+                  <p><strong>2. Milestone Structure:</strong> 50% commencement deposit begins development; 50% balance is payable upon delivery inspection.</p>
                   <p><strong>3. 100% IP Transfer:</strong> Full repository source code, architecture, designs, and credentials transfer immediately to the client upon full payment.</p>
                   <p><strong>4. Confidentiality:</strong> All client proprietary workflows, algorithms, and business logic remain strictly confidential under NDA principles.</p>
                 </>
@@ -958,7 +1225,7 @@ export default function App() {
               {activeModal === 'refund' && (
                 <>
                   <p><strong>1. Pre-Commencement:</strong> If a project is cancelled prior to development commencement, a 100% refund of the deposit is granted.</p>
-                  <p><strong>2. Milestone Milieu:</strong> Work conducted up to an approved milestone is non-refundable, as engineering hours have been dedicated.</p>
+                  <p><strong>2. In-Progress Milestones:</strong> Work conducted up to an approved milestone is non-refundable, as engineering hours have been dedicated.</p>
                   <p><strong>3. Disputed Deliverables:</strong> If deliverables do not match agreed specifications, revisions are provided at zero additional charge until aligned.</p>
                 </>
               )}
@@ -977,6 +1244,7 @@ export default function App() {
                     <p className="text-stone-200 font-semibold mb-2">Instant Deletion Channels:</p>
                     <ul className="space-y-1 font-mono text-[11px]">
                       <li>• WhatsApp: Send "DELETE MY DATA" to +92 344 6789261</li>
+                      <li>• Email: Send "DELETE MY DATA" to huzaifa.f0undr@gmail.com</li>
                       <li>• Discord: Direct message king_huzaifa001 with your handle</li>
                     </ul>
                   </div>
@@ -994,7 +1262,7 @@ export default function App() {
               {activeModal === 'unsubscribe' && (
                 <>
                   <p>Because we do not run automated marketing newsletters or email blasts, you will never receive unsolicited spam from f0undr Atelier.</p>
-                  <p>If you wish to cease ongoing project updates or follow-ups, message "STOP" via WhatsApp or Discord at any time.</p>
+                  <p>If you wish to cease ongoing project updates or follow-ups, message "STOP" via WhatsApp, Discord, or Email at any time.</p>
                 </>
               )}
             </div>

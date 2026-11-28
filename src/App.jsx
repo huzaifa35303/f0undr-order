@@ -167,7 +167,7 @@ Preferred Currency: ${currency}`
       turnaround: '7 - 18 Days',
       desc: 'Autonomous agent swarms, private RAG pipelines, fine-tuned reasoning models, and real-time voice and vision agent integrations.',
       deliverables: ['Autonomous Swarm Architecture', 'Vector Search & Embeddings', 'Model Fine-tuning / Guardrails', 'Zero Hallucination Protocol'],
-      tech: ['agency-agents', 'LangChain', 'pgvector', 'Gemini', 'Claude'],
+      tech: ['Agency Agents', 'LangChain', 'pgvector', 'Gemini', 'Claude'],
       waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission an Autonomous AI System / RAG Pipeline.'
     },
     {
@@ -191,7 +191,7 @@ Preferred Currency: ${currency}`
       turnaround: '3 - 8 Days',
       desc: 'Anti-bot bypass web scrapers, private API reverse engineering, custom Discord/Telegram bots, Chrome extensions, and cloud cron jobs.',
       deliverables: ['Playwright/Python Scraper Script', 'Private API Wrapper', 'Discord/Telegram Bot Package', 'Cloud Deployment Workflow'],
-      tech: ['Playwright', 'Python', 'rea', 'Docker', 'FastAPI'],
+      tech: ['Playwright', 'Python', 'REA Suite', 'Docker', 'FastAPI'],
       waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a Custom Scraper / Bot / Reverse Engineering tool.'
     },
     {
@@ -215,7 +215,7 @@ Preferred Currency: ${currency}`
       turnaround: '3 - 7 Days',
       desc: 'Figma component systems, dark luxury UI design, bespoke vector logos, and photorealistic 3D hardware and packaging mockups.',
       deliverables: ['Complete Figma Design System', 'Photorealistic 3D Packaging', 'Bespoke SVG Vector Assets', 'Commercial Rights Transfer'],
-      tech: ['Figma', 'Blender', 'hallmark', 'Vector Art'],
+      tech: ['Figma', 'Blender', 'Hallmark UI', 'Vector Art'],
       waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission Design Systems & 3D Mockups.'
     },
     {
@@ -227,7 +227,7 @@ Preferred Currency: ${currency}`
       turnaround: '5 - 12 Days',
       desc: 'Sub-500ms real-time conversational voice agents, custom voice synthesis, telephony dispatch bots, and speech intelligence.',
       deliverables: ['Real-Time Voice Bot Pipeline', 'SIP / WebRTC Telephony Flow', 'Custom Voice Profile Setup', 'Live Audio Transcription Engine'],
-      tech: ['voicestudio', 'WebRTC', 'Whisper', 'TTS', 'Node.js'],
+      tech: ['VoiceStudio AI', 'WebRTC', 'Whisper', 'TTS', 'Node.js'],
       waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I would like to commission a Conversational Voice AI Bot.'
     }
   ]
@@ -258,7 +258,7 @@ Preferred Currency: ${currency}`
         'Custom Database, Auth & Backend API',
         'Hallmark Bespoke UI & Open-SEO Suite',
         'Direct Voice Calls & Weekly Milestone Demos',
-        'Stripe & PayPal Milestone Protected',
+        'Stripe & PayPal Buyer Protection + 50/50 Milestones',
         '30 Days Post-Delivery Priority Support'
       ],
       waMessage: 'Hello M. Huzaifa (f0undr Atelier Lead), I want to commission the Studio Pro tier.'
@@ -286,28 +286,28 @@ Preferred Currency: ${currency}`
       category: 'Autonomous Multi-Agent System',
       description: 'Distributed AI intelligence platform with custom tool calling, knowledge graph orchestration, and low-latency voice responses.',
       stats: 'Sub-600ms Response • Zero Hallucination Guardrails',
-      tags: ['agency-agents', 'Gemini API', 'Node.js', 'Vector DB']
+      tags: ['Agency Agents', 'Gemini API', 'Node.js', 'Vector DB']
     },
     {
       title: 'AppFlowy Ecosystem Architecture',
       category: 'Cross-Platform Native Desktop & Mobile',
       description: 'Privacy-first, local-first workspace application featuring offline-ready state machines, custom Rust FFI plugins, and Flutter canvas.',
       stats: '60 FPS Native Performance • Offline-First Sync',
-      tags: ['Flutter', 'Rust', 'SQLite', 'appflowy']
+      tags: ['Flutter', 'Rust', 'SQLite', 'AppFlowy']
     },
     {
       title: 'PeakHawks Web Platform',
       category: 'Modern Web Engineering',
       description: 'High-conversion bespoke corporate web portal with dark luxury design system, dynamic animations, and sub-1s Core Web Vitals.',
       stats: '100% Performance Score • Next.js 15 SSR',
-      tags: ['Next.js', 'React', 'Tailwind', 'hallmark']
+      tags: ['Next.js', 'React', 'Tailwind', 'Hallmark UI']
     },
     {
       title: 'REA Anti-Bot Automation Suite',
       category: 'Reverse Engineering & Scrapers',
       description: 'Industrial-grade data extraction pipeline bypassing Cloudflare Turnstile and fingerprinting protections with distributed rotating proxies.',
       stats: '99.8% Extraction Rate • Automated Cron Dispatch',
-      tags: ['rea', 'Playwright', 'Python', 'FastAPI']
+      tags: ['REA Suite', 'Playwright', 'Python', 'FastAPI']
     }
   ]
 
@@ -470,19 +470,19 @@ Preferred Currency: ${currency}`
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
               <div className="text-orange-400 font-mono font-bold text-xl">100% IP</div>
-              <p className="text-xs text-stone-400 mt-1">Full code, repos & design ownership handed to you on delivery.</p>
+              <p className="text-xs text-stone-400 mt-1">Full repository, code & design assets transferred upon sign-off.</p>
             </div>
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
-              <div className="text-amber-400 font-mono font-bold text-xl">50 / 50</div>
-              <p className="text-xs text-stone-400 mt-1">Commencement deposit with balance upon final approval.</p>
+              <div className="text-amber-400 font-mono font-bold text-xl">50 / 50 Split</div>
+              <p className="text-xs text-stone-400 mt-1">50% to commence; remaining 50% only after you approve live delivery.</p>
             </div>
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
-              <div className="text-emerald-400 font-mono font-bold text-xl">Milestone Safe</div>
-              <p className="text-xs text-stone-400 mt-1">Stripe & PayPal Buyer Protection, plus Raast / Bank Wire.</p>
+              <div className="text-emerald-400 font-mono font-bold text-xl">Protected</div>
+              <p className="text-xs text-stone-400 mt-1">Stripe & PayPal Buyer Protection, plus direct Raast / Bank Wire.</p>
             </div>
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
-              <div className="text-sky-400 font-mono font-bold text-xl">Zero Dark</div>
-              <p className="text-xs text-stone-400 mt-1">No hidden fees, no synthetic metrics, authentic deliverables.</p>
+              <div className="text-sky-400 font-mono font-bold text-xl">Transparent</div>
+              <p className="text-xs text-stone-400 mt-1">Fixed quotes upfront with zero hidden fees or surprise charges.</p>
             </div>
           </div>
         </div>
@@ -607,6 +607,9 @@ Preferred Currency: ${currency}`
               </div>
               <div className="mt-4 pt-3 border-t border-stone-800 text-[11px] font-mono text-stone-400">
                 Example: If you need an entire multi-tenant SaaS platform built from scratch, select <span className="text-orange-400 font-bold">Studio Pro ($950)</span>. If you only need a custom Python scraper, order <span className="text-orange-400 font-bold">Custom Tools ($420)</span> directly.
+              </div>
+              <div className="mt-2 text-[10px] font-mono text-stone-500">
+                * Indicative exchange rates (Nov 2026: 1 USD = 278 PKR | 0.79 GBP | 0.95 EUR). Final invoices are settled at live market rate in your preferred currency.
               </div>
             </div>
           </div>
@@ -889,7 +892,7 @@ Preferred Currency: ${currency}`
               © 2026 f0undr Atelier. Directed by M. Huzaifa. All rights reserved.
             </div>
             <div className="mt-2 sm:mt-0">
-              Zero Hidden Fees • 100% Source Code Transfer • Milestone Protected
+              Zero Hidden Fees • 100% Source Code Transfer • 50/50 Milestone Split
             </div>
           </div>
         </div>

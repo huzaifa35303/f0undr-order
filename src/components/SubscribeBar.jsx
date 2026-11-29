@@ -50,7 +50,7 @@ export default function SubscribeBar() {
   }
 
   return (
-    <div className="mx-auto my-8 max-w-md rounded-xl border border-white/10 bg-[#0d1018] p-4">
+    <div className="fixed bottom-4 right-4 z-40 w-72 rounded-xl border border-white/15 bg-[#0d1018]/95 p-3.5 shadow-2xl backdrop-blur-md">
       <div className="mb-2 text-xs font-semibold text-white">Subscribe us</div>
       <form onSubmit={handleSubscribe} className="flex items-center gap-2">
         <input

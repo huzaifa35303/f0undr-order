@@ -460,11 +460,15 @@ Preferred Currency: ${currency}`
 
             <button
               type="button"
-              onClick={() => handleSendEmail('f0undr Atelier Commission Inquiry', 'Hello M. Huzaifa,\n\nI would like to inquire about commissioning the following project:\n\n- Project Description:\n- Target Deadline:\n- Desired Tech Stack:\n\nLooking forward to your reply.')}
+              onClick={() => {
+                handleCopyEmail()
+                handleSendEmail('f0undr Atelier Commission Inquiry', 'Hello M. Huzaifa,\n\nI would like to inquire about commissioning the following project:\n\n- Project Description:\n- Target Deadline:\n- Desired Tech Stack:\n\nLooking forward to your reply.')
+              }}
               className="px-5 py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 font-semibold text-sm flex items-center gap-2.5 transition-all"
             >
               <Mail className="w-4 h-4 text-sky-400" />
-              <span>Email: huzaifa.f0undr@gmail.com</span>
+              <span>{copiedEmail ? 'Email Copied!' : 'Email: huzaifa.f0undr@gmail.com'}</span>
+              {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-stone-400" />}
             </button>
 
             <a

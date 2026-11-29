@@ -17,8 +17,9 @@ export default function FirewallGuard({ siteId = 'founder-order' }) {
     async function checkAccess() {
       try {
         const email = localStorage.getItem('f0undr_user_email') || ''
+        const phone = localStorage.getItem('f0undr_user_phone') || ''
         const res = await fetch(
-          `${ADMIN_API_BASE}/api/blocklist/check?site=${encodeURIComponent(siteId)}&email=${encodeURIComponent(email)}`
+          `${ADMIN_API_BASE}/api/blocklist/check?site=${encodeURIComponent(siteId)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}`
         )
         const data = await res.json()
         if (active && data?.blocked && data.rule) {
@@ -30,7 +31,7 @@ export default function FirewallGuard({ siteId = 'founder-order' }) {
         const ipData = await ipRes.json()
         if (ipData?.ip) {
           const pubCheck = await fetch(
-            `${ADMIN_API_BASE}/api/blocklist/check?site=${encodeURIComponent(siteId)}&ip=${encodeURIComponent(ipData.ip)}&email=${encodeURIComponent(email)}`
+            `${ADMIN_API_BASE}/api/blocklist/check?site=${encodeURIComponent(siteId)}&ip=${encodeURIComponent(ipData.ip)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}`
           )
           const pubData = await pubCheck.json()
           if (active && pubData?.blocked && pubData.rule) {
@@ -161,6 +162,14 @@ export default function FirewallGuard({ siteId = 'founder-order' }) {
             {blockedState.rule.type === 'email' && (
               <div className="flex items-center justify-between">
                 <span className="text-gray-400">Blocked email</span>
+                <span className="font-mono text-sm font-semibold text-red-400">
+                  {blockedState.rule.value}
+                </span>
+              </div>
+            )}
+            {blockedState.rule.type === 'phone' && (
+              <div className="flex items-center justify-between">
+                <span className="text-gray-400">Blocked phone</span>
                 <span className="font-mono text-sm font-semibold text-red-400">
                   {blockedState.rule.value}
                 </span>

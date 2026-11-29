@@ -9,6 +9,10 @@ export default function SubscribeBar() {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle')
   const [message, setMessage] = useState('')
+  const [visible, setVisible] = useState(true)
+  const [dismissed, setDismissed] = useState(false)
+
+  if (dismissed) return null
 
   async function handleSubscribe(e) {
     e.preventDefault()
@@ -49,9 +53,40 @@ export default function SubscribeBar() {
     }
   }
 
+  if (!visible) {
+    return (
+      <button
+        type="button"
+        onClick={() => setVisible(true)}
+        className="fixed bottom-4 right-4 z-40 rounded-full border border-[#00f0ff]/40 bg-[#090a0f]/95 px-4 py-2 font-mono text-xs font-medium text-[#00f0ff] shadow-lg backdrop-blur-md hover:bg-[#00f0ff]/10"
+      >
+        Subscribe us
+      </button>
+    )
+  }
+
   return (
-    <div className="fixed bottom-4 right-4 z-40 w-72 rounded-xl border border-white/15 bg-[#0d1018]/95 p-3.5 shadow-2xl backdrop-blur-md">
-      <div className="mb-2 text-xs font-semibold text-white">Subscribe us</div>
+    <div className="fixed bottom-4 right-4 z-40 w-80 rounded-xl border border-white/10 bg-[#090a0f]/95 p-4 shadow-[0_16px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+      <div className="mb-2.5 flex items-center justify-between">
+        <span className="font-mono text-xs font-semibold text-[#00f0ff]">subscribe us</span>
+        <div className="flex items-center gap-2 text-[11px]">
+          <button
+            type="button"
+            onClick={() => setVisible(false)}
+            className="text-gray-400 hover:text-white"
+          >
+            Hide
+          </button>
+          <button
+            type="button"
+            onClick={() => setDismissed(true)}
+            className="text-gray-400 hover:text-red-400"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+
       <form onSubmit={handleSubscribe} className="flex items-center gap-2">
         <input
           type="email"
@@ -59,18 +94,18 @@ export default function SubscribeBar() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email..."
-          className="w-full rounded-lg border border-white/15 bg-[#07090f] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-cyan-400 focus:outline-none"
+          className="w-full rounded-lg border border-white/15 bg-[#11131a] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#00f0ff] focus:outline-none"
         />
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="shrink-0 rounded-lg bg-cyan-400 px-3.5 py-2 text-xs font-semibold text-black hover:opacity-90 disabled:opacity-50"
+          className="shrink-0 rounded-lg bg-[#00f0ff] px-3.5 py-2 font-mono text-xs font-semibold text-[#090a0f] hover:opacity-90 disabled:opacity-50"
         >
           {status === 'loading' ? '...' : 'Subscribe'}
         </button>
       </form>
       {message && (
-        <p className={`mt-1.5 text-xs ${status === 'error' ? 'text-red-400' : 'text-cyan-400'}`}>
+        <p className={`mt-1.5 text-xs ${status === 'error' ? 'text-red-400' : 'text-[#00f0ff]'}`}>
           {message}
         </p>
       )}

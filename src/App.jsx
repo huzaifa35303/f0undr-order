@@ -62,9 +62,9 @@ export default function App() {
         if (data && data.rates) {
           setRates({
             USD: { symbol: '$', rate: 1 },
-            GBP: { symbol: '£', rate: data.rates.GBP || 0.79 },
-            PKR: { symbol: '₨', rate: data.rates.PKR || 278 },
-            EUR: { symbol: '€', rate: data.rates.EUR || 0.95 }
+            GBP: { symbol: '£', rate: Number((data.rates.GBP || 0.79).toFixed(2)) },
+            PKR: { symbol: '₨', rate: Number((data.rates.PKR || 278).toFixed(2)) },
+            EUR: { symbol: '€', rate: Number((data.rates.EUR || 0.95).toFixed(2)) }
           })
           setIsLiveRate(true)
         }
@@ -624,10 +624,10 @@ Preferred Currency: ${currency}`
                 </div>
               </div>
               <div className="mt-4 pt-3 border-t border-stone-800 text-[11px] font-mono text-stone-400">
-                Example: If you need an entire multi-tenant SaaS platform built from scratch, select <span className="text-orange-400 font-bold">Studio Pro ($950)</span>. If you only need a custom Python scraper, order <span className="text-orange-400 font-bold">Custom Tools ($420)</span> directly.
+                Example: If you need an entire multi-tenant SaaS platform built from scratch, select{' '}<span className="text-orange-400 font-bold">Studio Pro ($950)</span>. If you only need a custom Python scraper, order{' '}<span className="text-orange-400 font-bold">Custom Tools ($420)</span>{' '}directly.
               </div>
               <div className="mt-2 text-[10px] font-mono text-stone-500">
-                * {isLiveRate ? 'Live market exchange rates' : 'Indicative exchange rates'} (1 USD = {Math.round(rates.PKR.rate)} PKR | {rates.GBP.rate.toFixed(2)} GBP | {rates.EUR.rate.toFixed(2)} EUR). Final invoices can be settled directly in your preferred currency.
+                * {isLiveRate ? 'Live market exchange rates' : 'Indicative exchange rates'}{' '}(1 USD = {rates.PKR.rate.toFixed(2)} PKR | {rates.GBP.rate.toFixed(2)} GBP | {rates.EUR.rate.toFixed(2)} EUR). Final invoices can be settled directly in your preferred currency.
               </div>
             </div>
           </div>

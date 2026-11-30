@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 const ADMIN_API_BASE =
   typeof window !== 'undefined' && window.location.hostname === 'localhost'
@@ -9,10 +9,28 @@ export default function SubscribeBar() {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle')
   const [message, setMessage] = useState('')
-  const [visible, setVisible] = useState(true)
-  const [dismissed, setDismissed] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [dismissed, setDismissed] = useState(() => {
+    if (typeof window === 'undefined') return false
+    if (localStorage.getItem('f0undr_subscribed') === '1') return true
+    const snoozed = Number(localStorage.getItem('f0undr_sub_snoozed_until') || '0')
+    return snoozed > Date.now()
+  })
+
+  useEffect(() => {
+    if (dismissed) return
+    const timer = setTimeout(() => {
+      setVisible(true)
+    }, 12000)
+    return () => clearTimeout(timer)
+  }, [dismissed])
 
   if (dismissed) return null
+
+  function handleCancel() {
+    localStorage.setItem('f0undr_sub_snoozed_until', String(Date.now() + 24 * 60 * 60 * 1000))
+    setDismissed(true)
+  }
 
   async function handleSubscribe(e) {
     e.preventDefault()
@@ -44,8 +62,9 @@ export default function SubscribeBar() {
         setMessage(data?.error || 'Could not subscribe.')
         return
       }
+      localStorage.setItem('f0undr_subscribed', '1')
       setStatus('done')
-      setMessage('Subscribed!')
+      setMessage('Subscribed! Thank you.')
       setEmail('')
     } catch {
       setStatus('error')
@@ -67,7 +86,7 @@ export default function SubscribeBar() {
 
   return (
     <div className="fixed bottom-4 right-4 z-40 w-80 rounded-xl border border-white/10 bg-[#090a0f]/95 p-4 shadow-[0_16px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl">
-      <div className="mb-2.5 flex items-center justify-between">
+      <div className="mb-1 flex items-center justify-between">
         <span className="font-mono text-xs font-semibold text-[#00f0ff]">subscribe us</span>
         <div className="flex items-center gap-2 text-[11px]">
           <button
@@ -79,13 +98,16 @@ export default function SubscribeBar() {
           </button>
           <button
             type="button"
-            onClick={() => setDismissed(true)}
+            onClick={handleCancel}
             className="text-gray-400 hover:text-red-400"
           >
             Cancel
           </button>
         </div>
       </div>
+      <p className="mb-2.5 text-[11px] text-gray-400">
+        Quick reminder — stay updated with zero spam.
+      </p>
 
       <form onSubmit={handleSubscribe} className="flex items-center gap-2">
         <input
